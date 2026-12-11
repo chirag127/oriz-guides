@@ -1,0 +1,48 @@
+[submodule "hubs/oriz-blog-invest"]
+	path = hubs/oriz-blog-invest
+	url = https://github.com/chirag127/oriz-blog-invest.git
+[submodule "hubs/oriz-blog-tax"]
+	path = hubs/oriz-blog-tax
+	url = https://github.com/chirag127/oriz-blog-tax.git
+[submodule "hubs/oriz-blog-banking"]
+	path = hubs/oriz-blog-banking
+	url = https://github.com/chirag127/oriz-blog-banking.git
+[submodule "hubs/oriz-blog-careers"]
+	path = hubs/oriz-blog-careers
+	url = https://github.com/chirag127/oriz-blog-careers.git
+[submodule "hubs/oriz-blog-business"]
+	path = hubs/oriz-blog-business
+	url = https://github.com/chirag127/oriz-blog-business.git
+[submodule "hubs/oriz-blog-tech"]
+	path = hubs/oriz-blog-tech
+	url = https://github.com/chirag127/oriz-blog-tech.git
+[submodule "hubs/oriz-blog-ai"]
+	path = hubs/oriz-blog-ai
+	url = https://github.com/chirag127/oriz-blog-ai.git
+[submodule "hubs/oriz-blog-gov"]
+	path = hubs/oriz-blog-gov
+	url = https://github.com/chirag127/oriz-blog-gov.git
+[submodule "hubs/oriz-blog-learn"]
+	path = hubs/oriz-blog-learn
+	url = https://github.com/chirag127/oriz-blog-learn.git
+[submodule "hubs/oriz-blog-health"]
+	path = hubs/oriz-blog-health
+	url = https://github.com/chirag127/oriz-blog-health.git
+[submodule "hubs/oriz-blog-family"]
+	path = hubs/oriz-blog-family
+	url = https://github.com/chirag127/oriz-blog-family.git
+[submodule "hubs/oriz-blog-home"]
+	path = hubs/oriz-blog-home
+	url = https://github.com/chirag127/oriz-blog-home.git
+[submodule "hubs/oriz-blog-food"]
+	path = hubs/oriz-blog-food
+	url = https://github.com/chirag127/oriz-blog-food.git
+[submodule "hubs/oriz-blog-travel"]
+	path = hubs/oriz-blog-travel
+	url = https://github.com/chirag127/oriz-blog-travel.git
+[submodule "hubs/oriz-blog-style"]
+	path = hubs/oriz-blog-style
+	url = https://github.com/chirag127/oriz-blog-style.git
+[submodule "hubs/oriz-blog-leisure"]
+	path = hubs/oriz-blog-leisure
+	url = https://github.com/chirag127/oriz-blog-leisure.git
