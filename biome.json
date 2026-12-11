@@ -1,0 +1,35 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "includes": [
+      "scripts/**/*.ts",
+      "site/**/*.ts",
+      "site/**/*.tsx",
+      "tests/**/*.ts",
+      "vitest.config.ts",
+      "!!hubs",
+      "!!node_modules",
+      "!site/.next",
+      "!site/out",
+      "!site/next-env.d.ts"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  }
+}

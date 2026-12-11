@@ -1,21 +1,26 @@
 ---
 okf_version: "0.3"
 title: Oriz guides umbrella knowledge
-description: Layout and rules for the oriz-guides umbrella repository that holds the 16 Oriz blog hubs as submodules and shared blog assets.
+description: Layout, scripts and rules for the oriz-guides umbrella that holds the 16 Oriz blog hubs and the shared blog code.
 license: "MIT"
 ---
 
 # Oriz guides umbrella knowledge
 
+- [serving.md](serving.md): how `/blog/` and `/blog/rss.xml` are built and served through oriz-in, the post
+  snapshot, and the redirect list for old URLs.
+- [blog-rules.md](blog-rules.md): frontmatter, links, YMYL sourcing, hub boundaries and old-content migration.
+- [taxonomy.md](taxonomy.md): the 16 hubs with their categories and subcategories.
+- [pillar-plan.md](pillar-plan.md): pillar and supporting post targets, and the counts per category today.
+
 ## Layout
 
 - Hubs live at `hubs/oriz-blog-<slug>/`, one Git submodule per hub. The folder name is the repository name.
-- Each hub keeps its own `okf/index.md` with its rules and commands.
-- Hubs: `oriz-blog-ai`, `oriz-blog-banking`, `oriz-blog-business`, `oriz-blog-careers`,
-  `oriz-blog-family`, `oriz-blog-food`, `oriz-blog-gov`, `oriz-blog-health`,
-  `oriz-blog-home`, `oriz-blog-invest`, `oriz-blog-learn`, `oriz-blog-leisure`,
-  `oriz-blog-style`, `oriz-blog-tax`, `oriz-blog-tech`, `oriz-blog-travel`.
-- Shared blog items belong in this umbrella: `/blog/` index page, `/blog/rss.xml`, redirect list builder, cross-hub checks, migration report, taxonomy and blog rules, and the new-hub template.
+  Each hub keeps its own `AGENTS.md`, `okf/`, build and deploy.
+- `site/`: the `/blog/` index page and `/blog/rss.xml` (Next.js 16 static export, `basePath: '/blog'`).
+- `scripts/`: feed snapshot, redirect list builder, cross-hub checks, migration report, new-hub template.
+- `data/blog-feed.json`: committed post snapshot. `vendor/`: `@chirag127/*` kit tarballs.
+- This repo is the `guides/` submodule of the top umbrella `chirag127/oriz`.
 
 ## Rules
 
