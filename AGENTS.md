@@ -1,7 +1,7 @@
 # oriz-guides: agent instructions
 
 Umbrella repository for the 16 Oriz blog hubs (`https://oriz.in/blog/`) and the shared blog code.
-It is the `guides/` submodule of `chirag127/oriz`. Read `okf/index.md` first.
+It is the `guides/` submodule of `chirag127/oriz-root`. Read `okf/index.md` first.
 
 ## Layout
 

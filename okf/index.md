@@ -20,7 +20,7 @@ license: "MIT"
 - `site/`: the `/blog/` index page and `/blog/rss.xml` (Next.js 16 static export, `basePath: '/blog'`).
 - `scripts/`: feed snapshot, redirect list builder, cross-hub checks, migration report, new-hub template.
 - `data/blog-feed.json`: committed post snapshot. `vendor/`: `@chirag127/*` kit tarballs.
-- This repo is the `guides/` submodule of the top umbrella `chirag127/oriz`.
+- This repo is the `guides/` submodule of the top umbrella `chirag127/oriz-root`.
 
 ## Rules
 

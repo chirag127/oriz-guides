@@ -32,7 +32,7 @@ sources:
 - A link to another hub must be full: `/blog/<hub>/<slug>/`. A flat link to another hub's post is a 404 on
   oriz.in (`/blog/<slug>/` has no page), so `pnpm check:hubs` reports it as an error.
 - Tools: `<ToolLink app="<app>" tool="<tool>" />`. `check:hubs` compares the pair with the app routes in
-  `oriz-apps/apps/oriz-<app>/app/` (and the money tool list). Missing tools are warnings until the app ships them.
+  `apps/oriz-<app>/app/` in oriz-apps (`../apps/apps/` from this repo inside oriz-root) (and the money tool list). Missing tools are warnings until the app ships them.
 
 ## YMYL and sourcing[^r20]
 

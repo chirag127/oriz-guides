@@ -4,7 +4,7 @@ Umbrella repository for the 16 Oriz blog hubs (`oriz.in/blog/`) and everything t
 the `/blog/` index page, `/blog/rss.xml`, the redirect list builder for old URLs, cross-hub checks,
 the migration report, the taxonomy and blog rules, and the new-hub template.
 
-It is the `guides/` submodule of the top umbrella `chirag127/oriz`.
+It is the `guides/` submodule of the top umbrella `chirag127/oriz-root`.
 
 ## Layout
 
@@ -43,7 +43,7 @@ The site build and the tests do not need the hubs; the feed, checks and reports 
 | `pnpm build` | Builds `site/out/` (`/blog/index.html`, `/blog/rss.xml`, `/blog/_next/`). |
 | `pnpm feed` | Rewrites `data/blog-feed.json` from the hub checkouts, keeping only posts in each hub's live sitemap. `--offline` skips the sitemap check, `--check` fails when the snapshot is stale. |
 | `pnpm redirects` | Rebuilds the Cloudflare Bulk Redirect list `oriz_blog_migration` from `hubs/*/migration.json`. Dry run with a diff and a 200 check on every target by default; `--apply` uploads. Works on the existing list only. Needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (or `ORIZ_ENV_FILE` pointing at a `KEY=value` file). |
-| `pnpm check:hubs` | Cross-hub checks: frontmatter, folder placement, taxonomy, duplicate slugs, links between hubs (errors), cross-hub slugs and ToolLink targets (warnings). ToolLinks are checked against `../oriz-apps/apps/oriz-*/app/` (or `ORIZ_APPS_DIR`). `--strict` fails on warnings. |
+| `pnpm check:hubs` | Cross-hub checks: frontmatter, folder placement, taxonomy, duplicate slugs, links between hubs (errors), cross-hub slugs and ToolLink targets (warnings). ToolLinks are checked against `../apps/apps/oriz-*/app/` (the `apps/` submodule next to `guides/` in oriz-root) (or `ORIZ_APPS_DIR`). `--strict` fails on warnings. |
 | `pnpm migration:report` | Counts per hub by status and old URL kind, and lists migrated or merged items whose target post is missing. `--json` for raw rows. |
 | `pnpm new-hub <slug>` | Dry run of a new hub folder copied from `oriz-blog-tech` (`--from <hub>`) without posts or migration state. `--apply` writes it. |
 
@@ -52,7 +52,7 @@ The site build and the tests do not need the hubs; the feed, checks and reports 
 There is no Worker or route for this site. The zone routes only `oriz.in/blog/<hub>` and
 `oriz.in/blog/<hub>/*` to the hub Workers, so `/blog/` and `/blog/rss.xml` fall through to the
 `oriz-in` Worker. oriz-in's build (`scripts/blog.ts`) runs `pnpm build` here and copies `site/out/`
-into its `out/blog/`. Locally it uses `../oriz-guides`; in CI it checks out this public repo without
+into its `out/blog/`. Locally it uses its `guides/` submodule; in CI it checks out this public repo without
 submodules and builds from the committed snapshot. Details: `okf/serving.md`.
 
 After hubs publish posts: run `pnpm feed`, commit `data/blog-feed.json`, push, then rebuild and deploy oriz-in.
