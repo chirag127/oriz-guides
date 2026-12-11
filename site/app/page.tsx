@@ -57,6 +57,11 @@ export default function BlogIndexPage() {
           <a href={FEED_PATH} className="font-medium underline underline-offset-4">
             RSS feed of the 100 newest guides from all 16 hubs
           </a>
+          <span className="text-muted-foreground"> or </span>
+          {/* Opt-in push alerts live on the root site settings page; nothing asks for permission here. */}
+          <a href="/settings/#alerts" className="font-medium underline underline-offset-4">
+            Get alerts for new guides
+          </a>
         </p>
       </div>
       <ul className="grid gap-4 md:grid-cols-2">
