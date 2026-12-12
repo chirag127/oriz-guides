@@ -4,7 +4,7 @@
 //   --all     print every problem (default: the first 25 per rule)
 //   --strict  warnings (cross-hub slugs, tool links) also fail
 // Errors always fail: frontmatter, placement, taxonomy, duplicate-slug, link.
-// ToolLink targets come from the app checkouts in $ORIZ_APPS_DIR (default ../oriz-apps/apps); an app that is
+// ToolLink targets come from the app checkouts in $ORIZ_APPS_DIR (default ../apps/apps: the apps/ submodule next to guides/ in oriz-root); an app that is
 // not checked out is skipped and named in the output.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -24,7 +24,7 @@ import { loadTaxonomy, type PostFile, readHubPosts, type Taxonomy, text } from '
 
 const args = new Set(process.argv.slice(2));
 const root = process.cwd();
-const appsDir = resolve(process.env.ORIZ_APPS_DIR ?? join(root, '..', 'oriz-apps', 'apps'));
+const appsDir = resolve(process.env.ORIZ_APPS_DIR ?? join(root, '..', 'apps', 'apps'));
 const ERROR_RULES = new Set(['frontmatter', 'placement', 'taxonomy', 'duplicate-slug', 'link']);
 
 const posts: PostFile[] = [];

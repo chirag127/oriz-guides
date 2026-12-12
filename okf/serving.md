@@ -19,7 +19,7 @@ generated:
 - `/notes/` is the one random-topic blog (personal essays, news takes, short notes; `/notes/rss.xml`). Notes never join
   a learning path and are not labeled as AI-written (owner answer W55).
 - The guides 404 files are not copied: the root site's 404 page answers every missing path.
-- Locally, oriz-in reads the checkout at `../oriz-guides`. In CI, oriz-in checks out public
+- Locally, oriz-in (chirag127/oriz-root) reads its `guides/` submodule. In CI, oriz-in checks out public
   `chirag127/oriz-guides` without submodules and builds from the committed snapshot.
 
 ## Post snapshot
