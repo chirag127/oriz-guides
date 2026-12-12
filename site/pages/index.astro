@@ -1,0 +1,54 @@
+---
+import HubSidebar from '~/components/HubSidebar.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { FEED_PATH, summarize } from '~/lib/feed.ts';
+import { HUBS, hubHref, postHref } from '~/lib/hubs.ts';
+import { BLOG_DESCRIPTION, SITE_INFO } from '~/lib/seo.ts';
+import { getFeedItems } from '~/lib/snapshot.ts';
+
+const { total, hubs } = summarize(getFeedItems());
+const bySlug = new Map(hubs.map((h) => [h.slug, h]));
+const toc = [{ id: 'hubs', label: 'All 16 hubs' }];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_INFO.name,
+    url: SITE_INFO.url,
+    description: BLOG_DESCRIPTION,
+    inLanguage: 'en-IN',
+  },
+];
+---
+
+<BaseLayout title="Guides: 16 hubs" description={BLOG_DESCRIPTION} jsonLd={jsonLd}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar toc={toc} />
+    <article class="min-w-0 flex-1">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Guides</h1>
+        <p class="text-lg text-muted-foreground">{total} guides in 16 hubs. Money, tax, health and law guides cite primary sources and show the date they were last checked.</p>
+        <p class="text-sm"><a href={FEED_PATH} class="font-medium underline underline-offset-4">RSS feed of the 100 newest guides from all 16 hubs</a></p>
+      </div>
+      <h2 id="hubs" class="mt-6 scroll-mt-4 text-xl font-semibold">All 16 hubs</h2>
+      <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+        {HUBS.map((hub) => {
+          const s = bySlug.get(hub.slug);
+          const post = s?.featured;
+          return (
+            <li>
+              <div class="flex h-full flex-col gap-2 rounded-lg border bg-card p-4">
+                <p class="text-sm text-muted-foreground">{s?.count ?? 0} guides{hub.ymyl ? ' · Sources checked' : ''}</p>
+                <h3 class="text-lg font-semibold"><a href={hubHref(hub.slug)} class="hover:underline">{hub.name}</a></h3>
+                <p class="text-sm text-muted-foreground">{hub.summary}</p>
+                {post && (
+                  <p class="mt-auto text-sm"><span class="text-muted-foreground">Start with: </span><a href={postHref(post.hub, post.slug)} class="font-medium underline underline-offset-4">{post.title}</a></p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

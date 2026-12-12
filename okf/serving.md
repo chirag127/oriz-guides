@@ -13,9 +13,9 @@ generated:
 
 - The zone has Worker routes only for `oriz.in/blog/<hub>` and `oriz.in/blog/<hub>/*` (one assets-only Worker
   per hub). `/blog/` and `/blog/rss.xml` fall through to the `oriz.in` Custom Domain, which is the `oriz-in` Worker.
-- So this repo builds `site/` (Next.js 16 static export, `basePath: '/blog'`) and `oriz-in` copies `site/out/`
-  into its own `out/blog/` during its build (`oriz-in/scripts/blog.ts`). Assets land under `/blog/_next/`,
-  so they never clash with the root site's `/_next/`.
+- So this repo builds `site/` (Astro 7 static build, `base: '/blog'`) and `oriz-in` copies `site/out/`
+  into its own `out/blog/` during its build (`oriz-in/scripts/blog.ts`). Assets land under `/blog/_astro/`,
+  so they never clash with the root site assets.
 - The guides 404 files are not copied: the root site's 404 page answers every missing path.
 - Locally, oriz-in reads the checkout at `../oriz-guides`. In CI, oriz-in checks out public
   `chirag127/oriz-guides` without submodules and builds from the committed snapshot.

@@ -16,3 +16,5 @@ minimumReleaseAgeExclude:
   - "@biomejs/biome@2.6.10"
   - vitest@5.1.2
   - yaml@2.9.1
+  - "@astrojs/vite-plugin-astro@0.1.6"
+  - astro@7.5.1

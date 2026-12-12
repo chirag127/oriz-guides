@@ -11,7 +11,7 @@ It is the `guides/` submodule of the top umbrella `chirag127/oriz`.
 | Path | What it is |
 | --- | --- |
 | `hubs/oriz-blog-<slug>/` | One blog hub (Git submodule). The folder name is the repository name. |
-| `site/` | The `/blog/` index page and `/blog/rss.xml` (Next.js 16 static export, `basePath: '/blog'`). |
+| `site/` | The `/blog/` index page and `/blog/rss.xml` (Astro 7 static build, `base: '/blog'`). |
 | `data/blog-feed.json` | Committed snapshot of every live post, used by `site/` and by oriz-in's home page. |
 | `scripts/` | Feed, redirects, cross-hub checks, migration report, new-hub template (see below). |
 | `tests/` | Vitest unit tests. They mock `fetch` and never call Cloudflare. |
@@ -40,7 +40,7 @@ The site build and the tests do not need the hubs; the feed, checks and reports 
 | Command | What it does |
 | --- | --- |
 | `pnpm typecheck`, `pnpm lint`, `pnpm test` | Strict TypeScript, Biome, Vitest. |
-| `pnpm build` | Builds `site/out/` (`/blog/index.html`, `/blog/rss.xml`, `/blog/_next/`). |
+| `pnpm build` | Builds `site/out/` (`index.html`, `rss.xml`, `_astro/`). |
 | `pnpm feed` | Rewrites `data/blog-feed.json` from the hub checkouts, keeping only posts in each hub's live sitemap. `--offline` skips the sitemap check, `--check` fails when the snapshot is stale. |
 | `pnpm redirects` | Rebuilds the Cloudflare Bulk Redirect list `oriz_blog_migration` from `hubs/*/migration.json`. Dry run with a diff and a 200 check on every target by default; `--apply` uploads. Works on the existing list only. Needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (or `ORIZ_ENV_FILE` pointing at a `KEY=value` file). |
 | `pnpm check:hubs` | Cross-hub checks: frontmatter, folder placement, taxonomy, duplicate slugs, links between hubs (errors), cross-hub slugs and ToolLink targets (warnings). ToolLinks are checked against `../oriz-apps/apps/oriz-*/app/` (or `ORIZ_APPS_DIR`). `--strict` fails on warnings. |

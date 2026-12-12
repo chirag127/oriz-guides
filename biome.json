@@ -4,14 +4,12 @@
     "includes": [
       "scripts/**/*.ts",
       "site/**/*.ts",
-      "site/**/*.tsx",
       "tests/**/*.ts",
       "vitest.config.ts",
       "!!hubs",
       "!!node_modules",
-      "!site/.next",
       "!site/out",
-      "!site/next-env.d.ts"
+      "!.astro"
     ]
   },
   "formatter": {

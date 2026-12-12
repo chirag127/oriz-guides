@@ -1,8 +1,7 @@
 node_modules/
 dist/
-site/.next/
 site/out/
-site/next-env.d.ts
+.astro/
 *.tsbuildinfo
 .DS_Store
 *.log
