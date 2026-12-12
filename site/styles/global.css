@@ -4,3 +4,12 @@
 html { font-size: 18px; }
 body { font-family: var(--font-sans); line-height: 1.6; }
 .lede, article p { max-width: 70ch; }
+
+.note-body > * + * { margin-top: 1rem; }
+.note-body h2 { margin-top: 2rem; font-size: 1.4rem; font-weight: 600; }
+.note-body h3 { margin-top: 1.5rem; font-size: 1.15rem; font-weight: 600; }
+.note-body a { text-decoration: underline; text-underline-offset: 4px; }
+.note-body ul { list-style: disc; padding-left: 1.5rem; }
+.note-body ol { list-style: decimal; padding-left: 1.5rem; }
+.note-body blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }
+.note-body code { font-size: 0.9em; }

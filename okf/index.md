@@ -17,7 +17,7 @@ license: "MIT"
 
 - Hubs live at `hubs/oriz-blog-<slug>/`, one Git submodule per hub. The folder name is the repository name.
   Each hub keeps its own `AGENTS.md`, `okf/`, build and deploy.
-- `site/`: the `/blog/` index page and `/blog/rss.xml` (Astro 7 static build, `base: '/blog'`).
+- `site/`: the `/blog/` index page, `/blog/rss.xml`, and the `/notes/` blog with `/notes/rss.xml` (Astro 7 static build, no base; assets in `/guides/_astro/`). Notes live in `site/content/notes/*.md` (frontmatter: title, description, kind essay|take|note, published, optional updated, tags, draft).
 - `scripts/`: feed snapshot, redirect list builder, cross-hub checks, migration report, new-hub template.
 - `data/blog-feed.json`: committed post snapshot. `vendor/`: `@chirag127/*` kit tarballs.
 - This repo is the `guides/` submodule of the top umbrella `chirag127/oriz`.

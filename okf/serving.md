@@ -13,9 +13,11 @@ generated:
 
 - The zone has Worker routes only for `oriz.in/blog/<hub>` and `oriz.in/blog/<hub>/*` (one assets-only Worker
   per hub). `/blog/` and `/blog/rss.xml` fall through to the `oriz.in` Custom Domain, which is the `oriz-in` Worker.
-- So this repo builds `site/` (Astro 7 static build, `base: '/blog'`) and `oriz-in` copies `site/out/`
-  into its own `out/blog/` during its build (`oriz-in/scripts/blog.ts`). Assets land under `/blog/_astro/`,
-  so they never clash with the root site assets.
+- So this repo builds `site/` (Astro 7 static build, no base) and `oriz-in` copies `site/out/`
+  into its own `out/` during its build (`oriz-in/scripts/blog.ts`), giving `out/blog/`, `out/notes/` and
+  `out/guides/_astro/`. Assets land under `/guides/_astro/`, so they never clash with the root site assets.
+- `/notes/` is the one random-topic blog (personal essays, news takes, short notes; `/notes/rss.xml`). Notes never join
+  a learning path and are not labeled as AI-written (owner answer W55).
 - The guides 404 files are not copied: the root site's 404 page answers every missing path.
 - Locally, oriz-in reads the checkout at `../oriz-guides`. In CI, oriz-in checks out public
   `chirag127/oriz-guides` without submodules and builds from the committed snapshot.

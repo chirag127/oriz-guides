@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getNotes } from '~/lib/note-entries.ts';
+import { KIND_LABEL, NOTES_FEED_PATH, noteHref } from '~/lib/notes.ts';
+import { SITE_INFO } from '~/lib/seo.ts';
+
+export async function getStaticPaths() {
+  const entries = await getNotes();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.published,
+    dateModified: d.updated ?? d.published,
+    inLanguage: 'en-IN',
+    mainEntityOfPage: `${SITE_INFO.url}${noteHref(entry.id)}`,
+    author: { '@type': 'Person', name: SITE_INFO.owner },
+  },
+];
+---
+
+<BaseLayout title={d.title} description={d.description} jsonLd={jsonLd} feedHref={NOTES_FEED_PATH} feedTitle="Oriz notes">
+  <article class="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
+    <p class="mb-3 text-sm"><a href="/notes/" class="underline underline-offset-4">All notes</a></p>
+    <div class="flex flex-wrap items-center gap-2">
+      <Badge variant="secondary">{KIND_LABEL[d.kind]}</Badge>
+      <time datetime={d.published} class="text-sm text-muted-foreground">{d.published}</time>
+      {d.updated && <span class="text-sm text-muted-foreground">Updated <time datetime={d.updated}>{d.updated}</time></span>}
+    </div>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{d.title}</h1>
+    <p class="mt-2 text-lg text-muted-foreground">{d.description}</p>
+    <div class="note-body mt-6"><Content /></div>
+  </article>
+</BaseLayout>
