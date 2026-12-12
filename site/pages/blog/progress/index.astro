@@ -1,0 +1,83 @@
+---
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import HubSidebar from '~/components/HubSidebar.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { AREAS, areaHref } from '~/lib/areas.ts';
+import { getGuides } from '~/lib/guides-data.ts';
+
+const all = getGuides();
+const areas = AREAS.map((a) => ({ slug: a.slug, name: a.name, href: areaHref(a.slug), ids: all.filter((g) => g.area === a.slug).map((g) => g.id) }));
+---
+
+<BaseLayout title="Your guide progress" description="See which guides you have read, and export or import your progress.">
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar toc={[{ id: 'areas', label: 'By area' }, { id: 'backup', label: 'Export and import' }]} />
+    <article class="min-w-0 flex-1 space-y-6" data-areas={JSON.stringify(areas)}>
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Your guide progress</h1>
+        <p class="text-lg text-muted-foreground">Progress is kept in this browser. Reading never needs a login.</p>
+      </div>
+      <section aria-labelledby="areas" class="space-y-2">
+        <h2 id="areas" class="text-xl font-semibold">By area</h2>
+        <ul id="area-list" class="space-y-2"></ul>
+      </section>
+      <section aria-labelledby="backup" class="space-y-3">
+        <h2 id="backup" class="text-xl font-semibold">Export and import</h2>
+        <p>Download a file to move progress to another browser, or load one to merge it. The newer change wins for each guide.</p>
+        <div class="flex flex-wrap gap-2">
+          <Button type="button" id="export">Download progress</Button>
+          <label class="inline-flex items-center gap-2"><span>Load a file</span><input type="file" id="import" accept="application/json,.json" /></label>
+        </div>
+        <p id="backup-status" role="status" class="font-medium"></p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  import { exportStore, loadStore, mergeStores, parseStore, saveStore, tally } from '~/lib/progress.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-areas]');
+  if (root) {
+    const areas: { slug: string; name: string; href: string; ids: string[] }[] = JSON.parse(root.dataset.areas ?? '[]');
+    const list = document.getElementById('area-list') as HTMLElement;
+    const status = document.getElementById('backup-status') as HTMLElement;
+    const render = () => {
+      const store = loadStore(window.localStorage);
+      list.replaceChildren(
+        ...areas.map((a) => {
+          const t = tally(store, a.ids);
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = a.href;
+          link.className = 'font-medium underline underline-offset-4';
+          link.textContent = a.name;
+          li.append(link, ` ${t.read} of ${t.total} read (${t.percent}%)`);
+          return li;
+        }),
+      );
+    };
+    document.getElementById('export')?.addEventListener('click', () => {
+      const blob = new Blob([exportStore(loadStore(window.localStorage))], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'oriz-guide-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      status.textContent = 'Progress file downloaded.';
+    });
+    document.getElementById('import')?.addEventListener('change', async (event) => {
+      const file = (event.currentTarget as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        const merged = mergeStores(loadStore(window.localStorage), parseStore(await file.text()));
+        status.textContent = saveStore(window.localStorage, merged) ? 'Progress loaded and merged.' : 'This browser blocked saving.';
+        render();
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : 'Could not read that file.';
+      }
+    });
+    render();
+  }
+</script>

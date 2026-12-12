@@ -3,14 +3,22 @@ import { Badge } from '@chirag127/oriz-shell/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import HubSidebar from '~/components/HubSidebar.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import { AREAS, areaHref } from '~/lib/areas.ts';
 import { FEED_PATH, summarize } from '~/lib/feed.ts';
+import { getGuides } from '~/lib/guides-data.ts';
+import { areaCounts } from '~/lib/guides.ts';
 import { HUBS, hubHref, postHref } from '~/lib/hubs.ts';
 import { BLOG_DESCRIPTION, SITE_INFO } from '~/lib/seo.ts';
 import { getFeedItems } from '~/lib/snapshot.ts';
 
 const { total, hubs } = summarize(getFeedItems());
 const bySlug = new Map(hubs.map((h) => [h.slug, h]));
-const toc = [{ id: 'hubs', label: 'All 16 hubs' }];
+const counts = areaCounts(getGuides());
+const toc = [
+  { id: 'areas', label: '12 guide areas' },
+  { id: 'hubs', label: 'All 16 hubs' },
+  { id: 'progress', label: 'Your progress' },
+];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -23,16 +31,33 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title="Guides: 16 hubs" description={BLOG_DESCRIPTION} jsonLd={jsonLd}>
+<BaseLayout title="Guides: 12 areas" description={BLOG_DESCRIPTION} jsonLd={jsonLd}>
   <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
     <HubSidebar toc={toc} />
     <article class="min-w-0 flex-1">
       <div class="space-y-2">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Guides</h1>
-        <p class="text-lg text-muted-foreground">{total} guides in 16 hubs. Money, tax, health and law guides cite primary sources and show the date they were last checked.</p>
-        <p class="text-sm"><a href={FEED_PATH} class="font-medium underline underline-offset-4">RSS feed of the 100 newest guides from all 16 hubs</a></p>
+        <p class="text-lg text-muted-foreground">{total} guides in 12 areas. Each area is a learning path from beginner to advanced, with a checklist, key points and a 5-question quiz for every guide. Money, tax, health and law guides cite primary sources and show the date they were last checked.</p>
+        <p class="text-sm"><a href={FEED_PATH} class="font-medium underline underline-offset-4">RSS feed of the 100 newest guides</a> · <a href="/blog/progress/" class="font-medium underline underline-offset-4">Your progress</a></p>
       </div>
-      <h2 id="hubs" class="mt-6 scroll-mt-4 text-xl font-semibold">All 16 hubs</h2>
+      <h2 id="areas" class="mt-6 scroll-mt-4 text-xl font-semibold">12 guide areas</h2>
+      <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+        {AREAS.map((area) => (
+          <li>
+            <Card className="h-full">
+              <CardHeader>
+                <div class="flex flex-wrap items-center gap-2">
+                  <Badge variant="secondary">{counts.get(area.slug) ?? 0} guides</Badge>
+                  {area.ymyl && <Badge variant="outline">Sources checked</Badge>}
+                </div>
+                <CardTitle className="text-lg font-semibold"><a href={areaHref(area.slug)} class="hover:underline">{area.name}</a></CardTitle>
+                <CardDescription>{area.summary}</CardDescription>
+              </CardHeader>
+            </Card>
+          </li>
+        ))}
+      </ul>
+      <h2 id="hubs" class="mt-8 scroll-mt-4 text-xl font-semibold">All 16 hubs</h2>
       <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
         {HUBS.map((hub) => {
           const s = bySlug.get(hub.slug);
@@ -58,6 +83,8 @@ const jsonLd = [
           );
         })}
       </ul>
+      <h2 id="progress" class="mt-8 scroll-mt-4 text-xl font-semibold">Your progress</h2>
+      <p class="mt-2">Progress is saved in this browser. <a href="/blog/progress/" class="underline underline-offset-4">See it, export it or import it</a>.</p>
     </article>
   </div>
 </BaseLayout>

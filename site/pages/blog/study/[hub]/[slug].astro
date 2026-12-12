@@ -1,0 +1,61 @@
+---
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import HubSidebar from '~/components/HubSidebar.astro';
+import StudyPanel from '~/components/StudyPanel.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { areaBySlug, areaHref, LEVEL_LABEL, studyHref } from '~/lib/areas.ts';
+import { getGuides } from '~/lib/guides-data.ts';
+import { neighbours, quizFor, sizeTier } from '~/lib/guides.ts';
+import { absoluteUrl, postHref } from '~/lib/hubs.ts';
+
+export function getStaticPaths() {
+  const all = getGuides();
+  return all.map((guide) => ({
+    params: { hub: guide.hub, slug: guide.slug },
+    props: { guide, quiz: quizFor(guide, all), ...neighbours(all, guide) },
+  }));
+}
+const { guide, quiz, prev, next } = Astro.props;
+const area = areaBySlug(guide.area)!;
+const toc = [
+  { id: 'summary', label: 'Key points' },
+  ...(guide.checklist.length > 0 ? [{ id: 'checklist', label: 'Checklist' }] : []),
+  { id: 'quiz-h', label: 'Quiz' },
+  { id: 'progress-h', label: 'Your progress' },
+  { id: 'books', label: 'Books' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Study guide: ${guide.title}`,
+    url: absoluteUrl(studyHref(guide.hub, guide.slug)),
+    isPartOf: { '@type': 'WebSite', name: 'Oriz Guides', url: absoluteUrl('/blog/') },
+    inLanguage: 'en-IN',
+  },
+];
+---
+
+<BaseLayout title={`Study: ${guide.title}`} description={`Key points, checklist and a 5-question quiz for "${guide.title}".`} jsonLd={jsonLd}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar toc={toc} />
+    <article class="min-w-0 flex-1 space-y-6">
+      <div class="space-y-2">
+        <p class="text-sm"><a href={areaHref(area.slug)} class="underline underline-offset-4">{area.name}</a></p>
+        <h1 class="text-3xl font-bold tracking-tight">{guide.title}</h1>
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="secondary">{LEVEL_LABEL[guide.level]}</Badge>
+          <Badge variant="outline">{sizeTier(guide.minutes)}, about {guide.minutes} min</Badge>
+          {guide.ymyl && <Badge variant="outline">Sources checked {guide.lastChecked}</Badge>}
+        </div>
+        <p><a href={postHref(guide.hub, guide.slug)} class="font-medium underline underline-offset-4">Read the full guide</a></p>
+      </div>
+      <StudyPanel guide={guide} area={area} quiz={quiz} />
+      <nav aria-label="Learning path" class="flex flex-wrap justify-between gap-4 border-t pt-4 text-sm">
+        {prev ? <a href={studyHref(prev.hub, prev.slug)} class="underline underline-offset-4">Previous: {prev.title}</a> : <span></span>}
+        {next ? <a href={studyHref(next.hub, next.slug)} class="underline underline-offset-4">Next: {next.title}</a> : <span></span>}
+      </nav>
+      <p class="text-sm text-muted-foreground">Guides are not professional advice.</p>
+    </article>
+  </div>
+</BaseLayout>

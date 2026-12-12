@@ -14,6 +14,7 @@ It is the `guides/` submodule of `chirag127/oriz`. Read `okf/index.md` first.
 - `scripts/`: `build-feed.ts`, `build-redirects.ts`, `check-hubs.ts`, `migration-report.ts`, `new-hub.ts`,
   shared code in `scripts/lib/`. Node runs them directly (type stripping), so no
   parameter properties or enums, and imports use `.ts` extensions.
+- `site/lib/areas.ts`: the 12 guide areas (every hub in exactly one). `data/guides.json` (`pnpm guides`): key points, checklist, level per guide. Pages: `/blog/areas/<area>/` (learning path), `/blog/study/<hub>/<slug>/` (key points, checklist, 5-question quiz, books), `/blog/progress/` (export and import). Post URLs `/blog/<hub>/<slug>/` do not change. Progress is local-first in `localStorage`.
 - `okf/`: `serving.md`, `blog-rules.md`, `taxonomy.md`, `pillar-plan.md`.
 
 ## Commands
@@ -25,6 +26,7 @@ It is the `guides/` submodule of `chirag127/oriz`. Read `okf/index.md` first.
 | Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
 | Unit tests | `pnpm test` | `Test Files  3 passed (3)` |
 | Build | `pnpm build` | `1 page(s) built` |
+| Guide data | `pnpm guides` (`--check` to verify) | `build-guides: wrote N guides to data/guides.json ...` |
 | Feed snapshot | `pnpm feed` | `build-feed: wrote N posts from 16 hubs to data/blog-feed.json` |
 | Redirect list | `pnpm redirects` (dry run) | `Dry run: nothing uploaded. ...` |
 | Cross-hub checks | `pnpm check:hubs` | `check-hubs: N posts in 16 hubs, 0 errors, M warnings.` |

@@ -1,0 +1,151 @@
+---
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import type { Area } from '~/lib/areas.ts';
+import { AFFILIATE_DISCLOSURE, bookRel, bookUrl } from '~/lib/books.ts';
+import type { GuideRecord } from '~/lib/guides.ts';
+import { PASS_MARK, type QuizQuestion } from '~/lib/quiz.ts';
+
+interface Props {
+  guide: GuideRecord;
+  area: Area;
+  quiz: QuizQuestion[] | null;
+}
+const { guide, area, quiz } = Astro.props;
+const tag = import.meta.env.PUBLIC_AMAZON_TAG as string | undefined;
+---
+
+<div data-study data-id={guide.id} data-total={quiz?.length ?? 0} data-pass={PASS_MARK} class="space-y-6">
+  <section aria-labelledby="summary" class="space-y-2">
+    <h2 id="summary" class="text-xl font-semibold">Key points</h2>
+    <ul class="list-disc space-y-1 pl-6">
+      {guide.summary.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  {guide.checklist.length > 0 && (
+    <section aria-labelledby="checklist" class="space-y-2">
+      <h2 id="checklist" class="text-xl font-semibold">Checklist</h2>
+      <p class="text-sm text-muted-foreground">Ticks stay in this browser.</p>
+      <ul class="space-y-2">
+        {guide.checklist.map((item, i) => (
+          <li class="flex items-start gap-3">
+            <input type="checkbox" id={`c${i}`} data-check={i} class="mt-1.5 size-5 shrink-0" />
+            <label for={`c${i}`}>{item}</label>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="quiz-h" class="space-y-3">
+    <h2 id="quiz-h" class="text-xl font-semibold">Check what you learned</h2>
+    {quiz ? (
+      <form id="quiz" class="space-y-4">
+        {quiz.map((q, qi) => (
+          <fieldset class="space-y-2 rounded-xl border p-4">
+            <legend class="px-1 font-medium">{qi + 1}. {q.prompt}</legend>
+            {q.options.map((option, oi) => (
+              <label class="flex items-start gap-3">
+                <input type="radio" name={`q${qi}`} value={oi} class="mt-1.5 size-5 shrink-0" />
+                <span>{option}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <Button type="submit">Check answers</Button>
+        <p id="quiz-result" role="status" class="font-medium"></p>
+      </form>
+    ) : (
+      <p class="text-muted-foreground">This guide does not have enough key points for a quiz yet.</p>
+    )}
+    <script type="application/json" id="quiz-data" is:inline set:html={JSON.stringify((quiz ?? []).map((q) => q.answer))} />
+  </section>
+
+  <section aria-labelledby="progress-h" class="space-y-2">
+    <h2 id="progress-h" class="text-xl font-semibold">Your progress</h2>
+    <p id="read-status" role="status" class="text-muted-foreground">Not marked as read.</p>
+    <div class="flex flex-wrap gap-2">
+      <Button type="button" id="read-toggle">Mark as read</Button>
+      <Button type="button" id="reset" variant="outline">Reset this guide</Button>
+    </div>
+    <p class="text-sm text-muted-foreground">Progress is saved in this browser only. <a href="/blog/progress/" class="underline underline-offset-4">Export or import it</a>.</p>
+  </section>
+
+  <section aria-labelledby="books" class="space-y-2">
+    <h2 id="books" class="text-xl font-semibold">Books on {area.name.toLowerCase()}</h2>
+    <ul class="list-disc space-y-1 pl-6">
+      {area.books.map((book) => (
+        <li><a href={bookUrl(book, tag)} rel={bookRel(tag)} target="_blank" class="underline underline-offset-4">{book.title}</a>, {book.author}</li>
+      ))}
+    </ul>
+    <p class="text-sm text-muted-foreground">{AFFILIATE_DISCLOSURE}</p>
+  </section>
+</div>
+
+<script>
+  import { isRead, loadStore, markRead, markUnread, resetGuide, saveStore, setChecklist, setQuiz } from '~/lib/progress.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-study]');
+  if (root) {
+    const id = root.dataset.id as string;
+    const pass = Number(root.dataset.pass);
+    const answers: number[] = JSON.parse(document.getElementById('quiz-data')?.textContent ?? '[]');
+    let store = loadStore(window.localStorage);
+    const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    const status = document.getElementById('read-status') as HTMLElement;
+    const toggle = document.getElementById('read-toggle') as HTMLButtonElement;
+    const result = document.getElementById('quiz-result');
+    const checks = [...root.querySelectorAll<HTMLInputElement>('[data-check]')];
+    const commit = (next: typeof store) => {
+      store = next;
+      if (!saveStore(window.localStorage, store)) status.textContent = 'This browser blocked saving, so progress will not be kept.';
+    };
+    const paint = () => {
+      const g = store.guides[id];
+      const read = isRead(store, id);
+      if (!status.textContent?.startsWith('This browser blocked')) {
+        status.textContent = read ? 'Marked as read.' : 'Not marked as read.';
+      }
+      toggle.textContent = read ? 'Mark as unread' : 'Mark as read';
+      const ticked = new Set(g?.checklist ?? []);
+      for (const box of checks) box.checked = ticked.has(Number(box.dataset.check));
+      if (result && g?.quiz) {
+        result.textContent = `Last score: ${g.quiz.score} of ${g.quiz.total}${g.quiz.score >= pass ? ', passed.' : '. Read the key points and try again.'}`;
+      }
+    };
+    toggle.addEventListener('click', () => {
+      commit(isRead(store, id) ? markUnread(store, id, now()) : markRead(store, id, now()));
+      paint();
+    });
+    document.getElementById('reset')?.addEventListener('click', () => {
+      commit(resetGuide(store, id, now()));
+      for (const radio of root.querySelectorAll<HTMLInputElement>('input[type=radio]')) radio.checked = false;
+      if (result) result.textContent = '';
+      paint();
+    });
+    for (const box of checks) {
+      box.addEventListener('change', () => {
+        const ticked = checks.filter((c) => c.checked).map((c) => Number(c.dataset.check));
+        commit(setChecklist(store, id, ticked, now()));
+      });
+    }
+    document.getElementById('quiz')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget as HTMLFormElement;
+      let score = 0;
+      let blank = 0;
+      answers.forEach((answer, i) => {
+        const picked = form.querySelector<HTMLInputElement>(`input[name=q${i}]:checked`);
+        if (!picked) blank += 1;
+        else if (Number(picked.value) === answer) score += 1;
+      });
+      if (blank > 0) {
+        if (result) result.textContent = `Answer all ${answers.length} questions first (${blank} left).`;
+        return;
+      }
+      commit(setQuiz(store, id, score, answers.length, now()));
+      paint();
+    });
+    paint();
+  }
+</script>

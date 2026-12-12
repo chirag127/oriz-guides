@@ -13,6 +13,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "feed": "node scripts/build-feed.ts",
+    "guides": "node scripts/build-guides.ts",
     "check:hubs": "node scripts/check-hubs.ts",
     "redirects": "node scripts/build-redirects.ts",
     "migration:report": "node scripts/migration-report.ts",
