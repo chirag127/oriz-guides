@@ -1,4 +1,6 @@
 ---
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 import HubSidebar from '~/components/HubSidebar.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { FEED_PATH, summarize } from '~/lib/feed.ts';
@@ -37,14 +39,21 @@ const jsonLd = [
           const post = s?.featured;
           return (
             <li>
-              <div class="flex h-full flex-col gap-2 rounded-lg border bg-card p-4">
-                <p class="text-sm text-muted-foreground">{s?.count ?? 0} guides{hub.ymyl ? ' · Sources checked' : ''}</p>
-                <h3 class="text-lg font-semibold"><a href={hubHref(hub.slug)} class="hover:underline">{hub.name}</a></h3>
-                <p class="text-sm text-muted-foreground">{hub.summary}</p>
+              <Card className="h-full">
+                <CardHeader>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary">{s?.count ?? 0} guides</Badge>
+                    {hub.ymyl && <Badge variant="outline">Sources checked</Badge>}
+                  </div>
+                  <CardTitle className="text-lg font-semibold"><a href={hubHref(hub.slug)} class="hover:underline">{hub.name}</a></CardTitle>
+                  <CardDescription>{hub.summary}</CardDescription>
+                </CardHeader>
                 {post && (
-                  <p class="mt-auto text-sm"><span class="text-muted-foreground">Start with: </span><a href={postHref(post.hub, post.slug)} class="font-medium underline underline-offset-4">{post.title}</a></p>
+                  <CardContent className="mt-auto">
+                    <p class="text-sm"><span class="text-muted-foreground">Start with: </span><a href={postHref(post.hub, post.slug)} class="font-medium underline underline-offset-4">{post.title}</a></p>
+                  </CardContent>
                 )}
-              </div>
+              </Card>
             </li>
           );
         })}
