@@ -8,3 +8,8 @@ site/out/
 .env
 .env.*
 !.env.example
+out/
+.playwright-cli/
+test-results/
+# stale pre-split hub checkouts (replaced by oriz-guides-<area> submodules)
+hubs/
