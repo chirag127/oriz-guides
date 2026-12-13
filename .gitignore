@@ -13,3 +13,5 @@ out/
 test-results/
 # stale pre-split hub checkouts (replaced by oriz-guides-<area> submodules)
 hubs/
+.next/
+next-env.d.ts
