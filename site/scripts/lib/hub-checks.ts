@@ -1,6 +1,6 @@
 // Cross-hub checks: frontmatter, taxonomy placement, duplicate slugs, links between hubs and ToolLink targets.
 // Pure functions over data the caller reads (scripts/check-hubs.ts), so tests need no hub checkouts.
-import { HUB_SLUGS, isHubSlug, SLUG_PATTERN } from '../../site/lib/hubs.ts';
+import { HUB_SLUGS, isHubSlug, SLUG_PATTERN } from '../../src/lib/hubs.ts';
 import { type PostFile, type Taxonomy, text } from './hub-files.ts';
 
 export interface Problem {

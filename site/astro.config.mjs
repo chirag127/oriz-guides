@@ -8,14 +8,14 @@ import { defineConfig } from 'astro/config';
 // (oriz-in/scripts/blog.ts): there is no Worker or route for this site.
 export default defineConfig({
   site: 'https://oriz.in',
-  srcDir: './site',
-  outDir: './site/out',
+  srcDir: './src',
+  outDir: './out',
   output: 'static',
   integrations: [react()],
   trailingSlash: 'always',
   build: { format: 'directory', assets: 'guides/_astro' },
   vite: {
     plugins: [tailwindcss()],
-    resolve: { alias: { '~': new URL('./site', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1') } },
+    resolve: { alias: { '~': new URL('./src', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1') } },
   },
 });

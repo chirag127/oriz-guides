@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
-import { hubRepo } from '../../site/lib/hubs.ts';
+import { hubRepo } from '../../src/lib/hubs.ts';
 
 export const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
 
@@ -32,7 +32,7 @@ export function text(value: unknown): string {
 }
 
 export function hubDir(root: string, hub: string): string {
-  return join(root, 'hubs', hubRepo(hub));
+  return join(root, '..', 'subs', hubRepo(hub));
 }
 
 export function listFiles(dir: string, extension: string): string[] {

@@ -5,7 +5,7 @@
 // Needs the hub submodules: git submodule update --init
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { SNAPSHOT_FILE } from '../site/lib/snapshot.ts';
+import { SNAPSHOT_FILE } from '../src/lib/snapshot.ts';
 import { buildFeed, serializeFeed } from './lib/feed-builder.ts';
 
 const args = new Set(process.argv.slice(2));

@@ -1,6 +1,6 @@
 // Builds the study data of one guide (summary, checklist, level, area) from its MDX post.
-import { areaOfHub, levelOf } from '../../site/lib/areas.ts';
-import type { GuideRecord } from '../../site/lib/guides.ts';
+import { areaOfHub, levelOf } from '../../src/lib/areas.ts';
+import type { GuideRecord } from '../../src/lib/guides.ts';
 import type { PostFile } from './hub-files.ts';
 import { text } from './hub-files.ts';
 

@@ -7,7 +7,7 @@
 // CLOUDFLARE_API_TOKEN (needs Account Filter Lists edit). The token is never printed.
 // Works on the existing list only: it never creates, renames or deletes a list.
 import { existsSync, readFileSync } from 'node:fs';
-import { HUBS } from '../site/lib/hubs.ts';
+import { HUBS } from '../src/lib/hubs.ts';
 import { CloudflareLists } from './lib/cloudflare.ts';
 import { readMigration } from './lib/hub-files.ts';
 import {

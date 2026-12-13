@@ -4,10 +4,10 @@
 // Needs the hub submodules. Only posts listed in data/blog-feed.json are included, so drafts stay out.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { assertGuides } from '../site/lib/guides.ts';
-import { GUIDES_FILE } from '../site/lib/guides-data.ts';
-import { HUBS } from '../site/lib/hubs.ts';
-import { getFeedItems } from '../site/lib/snapshot.ts';
+import { assertGuides } from '../src/lib/guides.ts';
+import { GUIDES_FILE } from '../src/lib/guides-data.ts';
+import { HUBS } from '../src/lib/hubs.ts';
+import { getFeedItems } from '../src/lib/snapshot.ts';
 import { toGuide } from './lib/guide-builder.ts';
 import { readHubPosts, text } from './lib/hub-files.ts';
 

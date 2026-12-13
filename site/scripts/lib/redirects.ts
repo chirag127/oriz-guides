@@ -9,7 +9,7 @@
 // - A path claimed by two or more hubs keeps the target the live list already has when that target is still one
 //   of the claimed targets. Any other conflict is unresolved and blocks --apply.
 // - An item may name the hub that owns its new_slug (`hub` or `owner_hub`); the target uses that hub.
-import { absoluteUrl, postHref, SLUG_PATTERN } from '../../site/lib/hubs.ts';
+import { absoluteUrl, postHref, SLUG_PATTERN } from '../../src/lib/hubs.ts';
 import { type MigrationItem, targetHub } from './hub-files.ts';
 
 export const LIST_NAME = 'oriz_blog_migration';

@@ -1,7 +1,7 @@
 // Builds the post snapshot (data/blog-feed.json) from the hub checkouts. A post counts only when the hub's live
 // sitemap lists it, so drafts and posts that were pushed but not deployed yet stay out of the counts and the feed.
-import { assertFeedItems, type FeedItem } from '../../site/lib/feed.ts';
-import { absoluteUrl, HUBS, hubHref, postHref } from '../../site/lib/hubs.ts';
+import { assertFeedItems, type FeedItem } from '../../src/lib/feed.ts';
+import { absoluteUrl, HUBS, hubHref, postHref } from '../../src/lib/hubs.ts';
 import { type PostFile, readHubPosts, text } from './hub-files.ts';
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

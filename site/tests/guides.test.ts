@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { keyPoints, listItems, section } from '../scripts/lib/guide-builder.ts';
-import { AREAS, allHubsCovered, areaOfHub, levelOf, RESERVED_SEGMENTS } from '../site/lib/areas.ts';
-import { AFFILIATE_DISCLOSURE, bookRel, bookUrl } from '../site/lib/books.ts';
+import { AREAS, allHubsCovered, areaOfHub, levelOf, RESERVED_SEGMENTS } from '../src/lib/areas.ts';
+import { AFFILIATE_DISCLOSURE, bookRel, bookUrl } from '../src/lib/books.ts';
 import {
   assertGuides,
   type GuideRecord,
@@ -9,8 +9,8 @@ import {
   neighbours,
   quizFor,
   sizeTier,
-} from '../site/lib/guides.ts';
-import { HUB_SLUGS } from '../site/lib/hubs.ts';
+} from '../src/lib/guides.ts';
+import { HUB_SLUGS } from '../src/lib/hubs.ts';
 import {
   emptyStore,
   exportStore,
@@ -22,8 +22,8 @@ import {
   resetGuide,
   setQuiz,
   tally,
-} from '../site/lib/progress.ts';
-import { buildQuiz, scoreQuiz } from '../site/lib/quiz.ts';
+} from '../src/lib/progress.ts';
+import { buildQuiz, scoreQuiz } from '../src/lib/quiz.ts';
 
 const guide = (n: number, over: Partial<GuideRecord> = {}): GuideRecord => ({
   id: `invest/g${n}`,

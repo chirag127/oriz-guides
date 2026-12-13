@@ -1,7 +1,7 @@
 // Migration report across the 16 hubs: item counts by status, old URL kinds, and migrated or merged items
 // whose new_slug is not a post in its target hub (the item's `hub` or `owner_hub`, else the listing hub).
 // Usage: node scripts/migration-report.ts [--json]   (exit 1 when a target post is missing)
-import { HUBS } from '../site/lib/hubs.ts';
+import { HUBS } from '../src/lib/hubs.ts';
 import { readHubPosts, readMigration, text } from './lib/hub-files.ts';
 import { hubMigration, reportMarkdown } from './lib/migration.ts';
 

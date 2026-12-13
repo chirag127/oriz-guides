@@ -1,5 +1,5 @@
 // Plans a new hub folder from an existing hub's layout, without its posts, migration list or hub notes.
-import { SLUG_PATTERN } from '../../site/lib/hubs.ts';
+import { SLUG_PATTERN } from '../../src/lib/hubs.ts';
 
 /** Paths from the template hub that are never copied (posts, migration state, hub-only notes, test output). */
 export function isTemplateFile(rel: string): boolean {

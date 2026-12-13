@@ -11,8 +11,8 @@ import {
   pickFeatured,
   rfc822,
   summarize,
-} from '../site/lib/feed.ts';
-import { HUBS } from '../site/lib/hubs.ts';
+} from '../src/lib/feed.ts';
+import { HUBS } from '../src/lib/hubs.ts';
 
 const item = (
   hub: string,

@@ -1,27 +1,27 @@
 [submodule "invest"]
-	path = invest
+	path = subs/oriz-read-guides-invest
 	url = https://github.com/chirag127/oriz-read-guides-invest.git
 [submodule "banking"]
-	path = banking
+	path = subs/oriz-read-guides-banking
 	url = https://github.com/chirag127/oriz-read-guides-banking.git
 [submodule "careers"]
-	path = careers
+	path = subs/oriz-read-guides-careers
 	url = https://github.com/chirag127/oriz-read-guides-careers.git
 [submodule "tech"]
-	path = tech
+	path = subs/oriz-read-guides-tech
 	url = https://github.com/chirag127/oriz-read-guides-tech.git
 [submodule "gov"]
-	path = gov
+	path = subs/oriz-read-guides-gov
 	url = https://github.com/chirag127/oriz-read-guides-gov.git
 [submodule "health"]
-	path = health
+	path = subs/oriz-read-guides-health
 	url = https://github.com/chirag127/oriz-read-guides-health.git
 [submodule "home"]
-	path = home
+	path = subs/oriz-read-guides-home
 	url = https://github.com/chirag127/oriz-read-guides-home.git
 [submodule "travel"]
-	path = travel
+	path = subs/oriz-read-guides-travel
 	url = https://github.com/chirag127/oriz-read-guides-travel.git
 [submodule "learn"]
-	path = learn
+	path = subs/oriz-read-guides-learn
 	url = https://github.com/chirag127/oriz-read-guides-learn.git

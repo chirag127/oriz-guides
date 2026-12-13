@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { HUB_SLUGS, hubRepo } from '../site/lib/hubs.ts';
+import { HUB_SLUGS, hubRepo } from '../src/lib/hubs.ts';
 import { hubDir } from './lib/hub-files.ts';
 import { EMPTY_MIGRATION, isTemplateFile, isTextFile, retarget, validateNewSlug } from './lib/new-hub.ts';
 

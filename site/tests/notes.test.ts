@@ -6,7 +6,7 @@ import {
   type NoteMeta,
   noteHref,
   sortNotes,
-} from '../site/lib/notes.ts';
+} from '../src/lib/notes.ts';
 
 const note = (slug: string, published: string, extra: Partial<NoteMeta> = {}): NoteMeta => ({
   slug,

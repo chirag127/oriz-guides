@@ -3,12 +3,12 @@
   "files": {
     "includes": [
       "scripts/**/*.ts",
-      "site/**/*.ts",
+      "src/**/*.ts",
       "tests/**/*.ts",
       "vitest.config.ts",
       "!!hubs",
       "!!node_modules",
-      "!site/out",
+      "!out",
       "!.astro"
     ]
   },
