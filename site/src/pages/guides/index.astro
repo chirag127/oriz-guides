@@ -1,0 +1,25 @@
+---
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { HUBS, hubHref } from '~/lib/hubs.ts';
+import { BLOG_DESCRIPTION } from '~/lib/seo.ts';
+---
+
+<BaseLayout title="Guides: all hubs" description={BLOG_DESCRIPTION}>
+  <div class="w-full px-4 py-6 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Guides</h1>
+    <p class="mt-2 max-w-prose text-lg text-muted-foreground">All guide hubs in one list. <a href="/blog/" class="underline underline-offset-4">See the full guide index</a>.</p>
+    <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
+      {HUBS.map((hub) => (
+        <li>
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold"><a href={hubHref(hub.slug)} class="hover:underline">{hub.name}</a></CardTitle>
+              <CardDescription>{hub.summary}</CardDescription>
+            </CardHeader>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
