@@ -1,5 +1,5 @@
 // SEO config for /blog/. Same site facts as oriz-in/lib/seo.ts, so titles and Open Graph match the root site.
-import { ORIGIN } from './hubs.ts';
+import { HUBS, ORIGIN } from './hubs.ts';
 
 export const SITE_INFO = {
   name: 'Oriz',
@@ -9,5 +9,4 @@ export const SITE_INFO = {
   owner: 'Chirag Singhal',
 } as const;
 
-export const BLOG_DESCRIPTION =
-  'India-first guides in 16 hubs: investing, tax, banking, careers, business, tech, AI, government, learning, health, family, home, food, travel, style and leisure.';
+export const BLOG_DESCRIPTION = `India-first guides in ${HUBS.length} hubs: investing, tax, banking, careers, business, tech, AI, government, learning, health, family, home, food, travel, style and leisure.`;

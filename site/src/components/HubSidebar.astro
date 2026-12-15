@@ -23,7 +23,7 @@ const linkClass = cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full j
     </ul>
   </nav>
   <nav aria-label="Blog hubs">
-    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">16 blog hubs</p>
+    <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">{HUBS.length} blog hubs</p>
     <ul class="grid gap-0.5">
       {HUBS.map((h) => (<li><a href={hubHref(h.slug)} class={linkClass}>{h.name}</a></li>))}
     </ul>

@@ -3,6 +3,7 @@ import '~/styles/global.css';
 import Base from '@chirag127/oriz-shell/BaseLayout.astro';
 import Footer from '@chirag127/oriz-shell/Footer.astro';
 import Header from '@chirag127/oriz-shell/Header.astro';
+import { HUBS } from '~/lib/hubs.ts';
 import { BLOG_DESCRIPTION, SITE_INFO } from '~/lib/seo.ts';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
   feedHref?: string;
   feedTitle?: string;
 }
-const { title = 'Oriz Guides: 16 hubs', description = BLOG_DESCRIPTION, jsonLd = [], feedHref = '/blog/rss.xml', feedTitle = 'Oriz guides: all 16 hubs' } = Astro.props;
+const { title = `Oriz Guides: ${HUBS.length} hubs`, description = BLOG_DESCRIPTION, jsonLd = [], feedHref = '/blog/rss.xml', feedTitle = `Oriz guides: all ${HUBS.length} hubs` } = Astro.props;
 const nav = [
   { label: 'All hubs', href: '/blog/' },
   { label: 'Notes', href: '/notes/' },
