@@ -25,3 +25,6 @@
 [submodule "learn"]
 	path = subs/oriz-read-guides-learn
 	url = https://github.com/chirag127/oriz-read-guides-learn.git
+[submodule "livestock"]
+	path = subs/oriz-read-guides-livestock
+	url = https://github.com/chirag127/oriz-read-guides-livestock.git
