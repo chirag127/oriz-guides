@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz guides umbrella knowledge
 description: Layout, scripts and rules for the oriz-guides umbrella that holds the 16 Oriz blog hubs and the shared blog code.
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz guides umbrella knowledge
